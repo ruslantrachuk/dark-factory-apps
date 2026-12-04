@@ -1,0 +1,7 @@
+// Copy to Local.xcconfig (git ignores it) and fill in. Only DEVELOPMENT_TEAM and BUNDLE_PREFIX are needed for a phone.
+DEVELOPMENT_TEAM = ABCDE12345
+BUNDLE_PREFIX = io.github.your-name
+// `//` starts a comment in an xcconfig, so the URL's slashes are written as /$()/
+FACTORY_FEED_URL = https:/$()/your-server.your-tailnet.ts.net:8443/status.json
+// The token is compiled into the iPhone and watch apps: anyone with the built app can read it. Never share such a build.
+FACTORY_FEED_TOKEN =

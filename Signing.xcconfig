@@ -1,0 +1,11 @@
+// Your own settings go in Local.xcconfig next to this file (git ignores it; Local.xcconfig.example shows the keys):
+// - DEVELOPMENT_TEAM: the Apple ID team that signs builds for a real iPhone, iPad and Apple Watch (Xcode → Settings →
+//   Accounts, or the OU of your "Apple Development" certificate). Without it the Mac app still builds, signed ad hoc.
+// - BUNDLE_PREFIX: a reverse-DNS prefix of your own. A bundle id belongs to the first team that registers it, so a
+//   free Apple ID cannot sign the default below once someone else has; pick your own (e.g. io.github.<you>).
+// - FACTORY_FEED_URL, FACTORY_FEED_TOKEN: the feed a build carries. Empty here: a build without them asks for the feed
+//   in its settings.
+BUNDLE_PREFIX = dev.darkfactory
+FACTORY_FEED_URL =
+FACTORY_FEED_TOKEN =
+#include? "Local.xcconfig"
