@@ -117,16 +117,19 @@ project changes, only `DEVELOPMENT_TEAM`.
 `resign.sh` rebuilds and installs on the iPhone and the watch before the 7 days run out, so a free Apple ID works
 like a paid one as long as the Mac is on.
 
-- It does nothing while the installed build has 3 days or more left, and nothing while the phone or the watch is out
-  of reach (it tries next time). Reach means a live connection (`xcrun devicectl device info apps --device <udid>`
-  answers); a watch can show as "paired" in Xcode and still be unreachable. A **locked** watch answers "The device
+- Each device is counted apart: one whose installed build has 3 days or more left is left alone, and one out of reach
+  is tried next time without holding up the other. With the watch off, the iPhone is still re-signed; the watch gets
+  its build once it answers (the build from earlier if it is fresh and its profile lists the watch, else a new one).
+  The end of each device's signature is kept in `~/Library/Application Support/FactoryBar/signed-<udid>`. Reach
+  means a live connection (`xcrun devicectl device info apps --device <udid>` answers); a watch can show as "paired" in Xcode and still be unreachable. A **locked** watch answers "The device
   rejected the Bluetooth connection attempt … may have been unpaired, re-pair": unlock it and keep it near the iPhone
   first; only if it still fails unlocked, unpair and pair it again in Xcode → Window → Devices and Simulators. With
-  under a day left and a device out of reach, it warns.
+  under a day left on a device out of reach, it warns.
 - The 7 days run from the profile's creation, and Xcode reuses a cached profile while it is valid. The script moves
   this app's cached profiles aside (to `~/Library/Application Support/FactoryBar/old-profiles`, kept, not deleted),
-  builds the watch scheme and then the iPhone scheme with fresh profiles, checks the new build has 6 days or more,
-  and installs on both. If the build fails, the old profiles go back.
+  builds the watch scheme (when the watch is at hand) and then the iPhone scheme with fresh profiles, checks the new
+  build has 6 days or more, and installs on the devices that are due and at hand. If the build fails, the old
+  profiles go back.
 - A notification says how it went; the details go to `~/Library/Logs/FactoryBar-resign.log`.
 - `./resign.sh --now` re-signs at once. `RESIGN_IPHONE` / `RESIGN_WATCH` (UDIDs) pick the devices, otherwise the
   first physical iPhone and Apple Watch that Xcode knows.
